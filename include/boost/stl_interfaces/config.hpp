@@ -12,6 +12,10 @@
 // Included for definition of __cpp_lib_concepts.
 #include <iterator>
 
+#if __has_include(<version>)
+#include <version>
+#endif
+
 
 #if defined(__cpp_lib_concepts) && defined(__cpp_lib_ranges) &&                \
     !defined(BOOST_STL_INTERFACES_DISABLE_CONCEPTS)
@@ -31,8 +35,11 @@
 #define BOOST_STL_INTERFACES_USE_DEDUCED_THIS 0
 #endif
 
-// TODO: Detect availability of token sequence injection.
-#if !defined(BOOST_STL_INTERFACES_DISABLE_TOKEN_SEQUENCE_INJECTION)
+#if !defined(BOOST_STL_INTERFACES_DISABLE_TOKEN_SEQUENCE_INJECTION) &&         \
+    defined(__cpp_impl_reflection) && 202611L <= __cpp_impl_reflection &&      \
+    defined(__cpp_lib_reflection) && 202611L <= __cpp_lib_reflection &&        \
+    defined(__cpp_token_sequences) && defined(__cpp_lib_token_sequence)
+    // TODO: Add when available && defined(__cpp_lib_structural_types)
 #define BOOST_STL_INTERFACES_USE_TOKEN_SEQUENCE_INJECTION 1
 #else
 #define BOOST_STL_INTERFACES_USE_TOKEN_SEQUENCE_INJECTION 0
